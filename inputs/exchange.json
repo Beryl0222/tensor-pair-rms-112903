@@ -198,13 +198,13 @@
       [
         "q12",
         12,
-        0.002
+        0.001
       ]
     ],
     "cell_cap": 10,
     "tolerance": [
       0.02,
-      0.002
+      0.001
     ],
     "train_tolerance": 0.003,
     "priority": {
@@ -212,5 +212,72 @@
       "g1": 5
     },
     "work_cells": 96
-  }
+  },
+  "requests": [
+    {
+      "id": "a",
+      "capture": "raw-interleaved",
+      "cal": "v1",
+      "extra_valid": false
+    },
+    {
+      "id": "b",
+      "capture": "raw-planar",
+      "cal": "v1",
+      "extra_valid": true
+    },
+    {
+      "id": "c",
+      "capture": "raw-planar",
+      "cal": "v2",
+      "extra_valid": true
+    }
+  ],
+  "upstream": {
+    "g0": [
+      [
+        1,
+        -0.25
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "g1": [
+      [
+        -1,
+        0.2
+      ],
+      [
+        0,
+        0.4
+      ],
+      [
+        2,
+        -0.8
+      ]
+    ]
+  },
+  "consumers": [
+    {
+      "id": "online",
+      "train_tolerance": 0.003,
+      "complete": [
+        "g0",
+        "g1"
+      ]
+    },
+    {
+      "id": "camera-cal",
+      "train_tolerance": 0.022,
+      "complete": [
+        "g0"
+      ]
+    }
+  ]
 }
